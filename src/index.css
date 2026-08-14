@@ -1,0 +1,189 @@
+/* ------------------------------------------------------------------
+   Global resets, theme tokens, and base typography
+   ------------------------------------------------------------------ */
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Spacing */
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 24px;
+  --gap-6: 32px;
+  --gap-7: 48px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.6s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+/* ------------------------------------------------------------------
+   Theme: DARK (default)
+   ------------------------------------------------------------------ */
+[data-theme='dark'] {
+  --bg-1: #0b1024;
+  --bg-2: #1a0b3a;
+  --bg-3: #061b3a;
+  --text-1: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent: #8b5cf6;
+  --accent-2: #ec4899;
+  --accent-3: #06b6d4;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55),
+    0 18px 36px -18px rgba(124, 58, 237, 0.35);
+  --focus-ring: 0 0 0 3px rgba(139, 92, 246, 0.55);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+   Theme: LIGHT
+   ------------------------------------------------------------------ */
+[data-theme='light'] {
+  --bg-1: #eef2ff;
+  --bg-2: #fce7f3;
+  --bg-3: #e0f2fe;
+  --text-1: #0f172a;
+  --text-2: #334155;
+  --text-3: #64748b;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --accent: #7c3aed;
+  --accent-2: #db2777;
+  --accent-3: #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow: 0 30px 60px -20px rgba(124, 58, 237, 0.25),
+    0 18px 36px -18px rgba(236, 72, 153, 0.18);
+  --focus-ring: 0 0 0 3px rgba(124, 58, 237, 0.45);
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------
+   Animated gradient background
+   ------------------------------------------------------------------ */
+body {
+  background-color: var(--bg-1);
+  color: var(--text-1);
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      40% 40% at 20% 30%,
+      var(--bg-2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(35% 35% at 80% 20%, var(--bg-3) 0%, transparent 60%),
+    radial-gradient(45% 45% at 70% 80%, var(--bg-2) 0%, transparent 60%);
+  filter: blur(40px);
+  opacity: 0.9;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+  opacity: 0.6;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-2%, 2%, 0) scale(1.02);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Accessibility helpers
+   ------------------------------------------------------------------ */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 8px;
+}
+
+/* Respect users that prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar for lap list */
+.lap-list::-webkit-scrollbar {
+  width: 8px;
+}
+.lap-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lap-list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+.lap-list::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
